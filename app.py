@@ -7,17 +7,131 @@ st.set_page_config(page_title="Forsa AI", page_icon="🎯", layout="wide")
 
 DATA_FILE = Path(__file__).parent / "opportunities.csv"
 
-st.markdown("""
+# =========================================================
+# Design System — الألوان والهوية البصرية
+# =========================================================
+THEMES = {
+    "light": {
+        "bg": "#F4F7FB", "surface": "#FFFFFF", "surface2": "#EEF3FA",
+        "text": "#0B1F3A", "muted": "#5B6B82", "border": "#DCE5F0",
+        "accent": "#1E6FD9", "accent_soft": "#E3EEFC",
+        "hero_from": "#0B2545", "hero_to": "#1E6FD9",
+    },
+    "dark": {
+        "bg": "#0A1628", "surface": "#11223B", "surface2": "#172C4A",
+        "text": "#E8EEF7", "muted": "#9AACC4", "border": "#24395A",
+        "accent": "#4A9BFF", "accent_soft": "#1A3358",
+        "hero_from": "#0F2A52", "hero_to": "#1E6FD9",
+    },
+}
+
+
+def apply_theme(mode):
+    t = THEMES[mode]
+    css = f"""
 <style>
-.block-container {max-width: 1150px; padding-top: 1.5rem;}
-html, body, [class*="css"] {direction: rtl; text-align: right;}
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+:root {{
+  --bg: {t['bg']}; --surface: {t['surface']}; --surface2: {t['surface2']};
+  --text: {t['text']}; --muted: {t['muted']}; --border: {t['border']};
+  --accent: {t['accent']}; --accent-soft: {t['accent_soft']};
+  --hero-from: {t['hero_from']}; --hero-to: {t['hero_to']};
+}}
+
+html, body, .stApp, [class*="css"] {{
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  direction: rtl; text-align: right;
+}}
+.stApp {{ background: var(--bg); color: var(--text); }}
+[data-testid="stHeader"] {{ background: transparent; }}
+.block-container {{ max-width: 1150px; padding-top: 1.5rem; }}
+[data-testid="stSidebar"] {{ background: var(--surface); border-left: 1px solid var(--border); }}
+
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5,
+.stApp p, .stApp li, .stApp label, .stMarkdown {{ color: var(--text); }}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {{ color: var(--muted) !important; }}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {{ gap: 6px; border-bottom: 1px solid var(--border); }}
+.stTabs [data-baseweb="tab"] {{ color: var(--muted); border-radius: 10px 10px 0 0; padding: 8px 14px; }}
+.stTabs [aria-selected="true"] {{ color: var(--accent) !important; background: var(--accent-soft); }}
+.stTabs [data-baseweb="tab-highlight"] {{ background-color: var(--accent); }}
+
+/* Cards (st.container(border=True)) */
+[data-testid="stVerticalBlockBorderWrapper"] {{
+  background: var(--surface); border-color: var(--border) !important; border-radius: 14px;
+}}
+
+/* Buttons */
+.stButton > button, .stLinkButton > a {{
+  background: var(--accent); color: #fff !important; border: none;
+  border-radius: 10px; font-weight: 600;
+}}
+.stButton > button:hover, .stLinkButton > a:hover {{ filter: brightness(1.1); color: #fff !important; }}
+
+/* Inputs */
+[data-baseweb="input"], [data-baseweb="base-input"], [data-baseweb="select"] > div, .stTextArea textarea {{
+  background: var(--surface2) !important; color: var(--text) !important; border-color: var(--border) !important;
+}}
+[data-baseweb="input"] input, .stNumberInput input {{ color: var(--text) !important; }}
+[data-baseweb="tag"] {{ background: var(--accent) !important; }}
+[data-baseweb="popover"] ul {{ background: var(--surface) !important; }}
+[data-baseweb="popover"] li {{ color: var(--text) !important; }}
+
+/* ---------- Forsa components ---------- */
+.fz-brand {{ display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }}
+.fz-logo {{
+  width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+  font-size: 26px; background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+}}
+.fz-name {{ font-size: 1.6rem; font-weight: 700; color: var(--text); line-height: 1.2; }}
+.fz-tagline {{ color: var(--muted); font-size: 0.95rem; }}
+
+.fz-hero {{
+  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+  border-radius: 20px; padding: 32px 28px; margin: 8px 0 22px 0;
+}}
+.fz-hero h2 {{ color: #fff !important; margin: 10px 0 8px 0; font-size: 1.8rem; }}
+.fz-hero p {{ color: rgba(255,255,255,0.88) !important; margin: 0; max-width: 680px; }}
+.fz-badge {{
+  display: inline-block; background: rgba(255,255,255,0.16); color: #fff;
+  padding: 4px 12px; border-radius: 999px; font-size: 0.8rem;
+}}
+
+.fz-grid {{ display: grid; gap: 14px; margin-bottom: 22px; }}
+.fz-stats {{ grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }}
+.fz-features {{ grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }}
+
+.fz-card {{
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+}}
+.fz-icon {{ font-size: 1.5rem; }}
+.fz-value {{ font-size: 1.9rem; font-weight: 700; color: var(--accent); margin-top: 4px; }}
+.fz-label {{ color: var(--muted); font-size: 0.9rem; }}
+.fz-title {{ font-weight: 600; color: var(--text); margin: 6px 0 4px 0; }}
 </style>
-""", unsafe_allow_html=True)
+"""
+    st.markdown(css, unsafe_allow_html=True)
 
-st.title("🎯 Forsa AI")
-st.subheader("اكتشف الفرص التي تناسب طموحك")
-st.caption("نموذج أولي تجريبي — بيانات الفرص الحالية أمثلة توضيحية وليست فرصًا حقيقية.")
 
+def card_grid(cards, kind):
+    st.markdown(f'<div class="fz-grid fz-{kind}">' + "".join(cards) + "</div>", unsafe_allow_html=True)
+
+
+def stat_card(icon, value, label):
+    return (f'<div class="fz-card"><div class="fz-icon">{icon}</div>'
+            f'<div class="fz-value">{value}</div><div class="fz-label">{label}</div></div>')
+
+
+def feature_card(icon, title, desc):
+    return (f'<div class="fz-card"><div class="fz-icon">{icon}</div>'
+            f'<div class="fz-title">{title}</div><div class="fz-label">{desc}</div></div>')
+
+
+# =========================================================
+# Data
+# =========================================================
 @st.cache_data
 def load_data():
     if DATA_FILE.exists():
@@ -27,9 +141,22 @@ def load_data():
         "countries", "education", "deadline", "official_url", "verified_on"
     ])
 
+
+def count_upcoming(data):
+    if data.empty or "deadline" not in data.columns:
+        return 0
+    dates = pd.to_datetime(data["deadline"], errors="coerce").dt.date
+    return int(sum(1 for d in dates if pd.notna(d) and d >= date.today()))
+
+
 df = load_data()
 
+# =========================================================
+# Sidebar
+# =========================================================
 with st.sidebar:
+    dark_mode = st.toggle("🌙 الوضع الليلي", key="dark_mode")
+    st.divider()
     st.header("ملفك الشخصي")
     age = st.number_input("العمر", min_value=13, max_value=100, value=16)
     country = st.text_input("بلد الإقامة أو الجنسية", value="Libya")
@@ -45,6 +172,20 @@ with st.sidebar:
     )
     st.caption("لا تدخل عنوانك أو رقم هاتفك أو أي معلومات شخصية حساسة.")
 
+apply_theme("dark" if dark_mode else "light")
+
+# =========================================================
+# Header
+# =========================================================
+st.markdown(
+    '<div class="fz-brand"><div class="fz-logo">🎯</div><div>'
+    '<div class="fz-name">Forsa AI</div>'
+    '<div class="fz-tagline">اكتشف الفرص التي تناسب طموحك</div>'
+    '</div></div>',
+    unsafe_allow_html=True,
+)
+st.caption("نموذج أولي تجريبي — بيانات الفرص الحالية أمثلة توضيحية وليست فرصًا حقيقية.")
+
 tabs = st.tabs([
     "🏠 الرئيسية",
     "🔎 اكتشاف الفرص",
@@ -54,19 +195,39 @@ tabs = st.tabs([
 ])
 
 with tabs[0]:
-    st.markdown("### مرحبًا بك في Forsa AI")
-    st.write(
-        "منصة تجريبية تساعد الطلاب والشباب على اكتشاف الفرص التعليمية "
-        "والشبابية وفهم شروطها ومتابعة مواعيدها."
+    st.markdown(
+        '<div class="fz-hero"><span class="fz-badge">نموذج أولي · Prototype</span>'
+        '<h2>فرصك. مستقبلك. منصة واحدة.</h2>'
+        '<p>Forsa AI يساعدك على اكتشاف المنح والمسابقات والبرامج التدريبية التي تناسبك، '
+        'وفهم شروطها، ومتابعة مواعيدها في مكان واحد.</p></div>',
+        unsafe_allow_html=True,
     )
-    c1, c2, c3 = st.columns(3)
-    c1.metric("الفرص في قاعدة البيانات", len(df))
-    c2.metric("اهتماماتك المختارة", len(interests))
-    c3.metric("ميزات النموذج", "5")
+
+    categories = 0
+    if "category" in df.columns:
+        categories = len([x for x in df["category"].astype(str).unique() if x.strip()])
+
+    card_grid([
+        stat_card("📚", len(df), "الفرص في قاعدة البيانات"),
+        stat_card("🗂️", categories, "أنواع الفرص"),
+        stat_card("⏳", count_upcoming(df), "مواعيد قادمة"),
+        stat_card("⭐", len(interests), "اهتماماتك المختارة"),
+    ], "stats")
+
+    st.markdown("### ميزات المنصة")
+    card_grid([
+        feature_card("🔎", "اكتشاف الفرص", "منح ومسابقات وتدريب وتطوع وقيادة في مكان واحد."),
+        feature_card("🤝", "المطابقة الذكية", "فرص تناسب اهتماماتك ومرحلتك التعليمية."),
+        feature_card("📋", "تحليل الأهلية", "شرح واضح لمدى مطابقتك للشروط المسجلة."),
+        feature_card("📅", "متابعة المواعيد", "تنظيم المواعيد النهائية وحساب الأيام المتبقية."),
+        feature_card("💬", "مساعد التقديم", "إرشادات لفهم خطوات التقديم وتجهيز الطلب."),
+    ], "features")
+
     st.info(
         "الخطوة الحالية: نختبر آلية المطابقة بشروط واضحة. "
         "سنضيف تحليلًا حقيقيًا بالذكاء الاصطناعي بعد تجهيز البيانات والتحقق منها."
     )
+
 
 def check_opportunity(row):
     reasons = []
@@ -114,6 +275,7 @@ def check_opportunity(row):
         status = "لا يطابق الشروط المسجلة"
 
     return status, reasons, unknowns
+
 
 with tabs[1]:
     st.markdown("### الفرص المتاحة في قاعدة البيانات")
