@@ -41,7 +41,7 @@ TEXT = {
         "privacy_note": "Don't enter your address, phone number, or any sensitive personal information.",
         "tagline": "Discover opportunities that match your ambition",
         "prototype_note": "Prototype — the current opportunities are illustrative examples, not real opportunities.",
-        "tabs": ["🏠 Home", "🔎 Discover", "📋 Eligibility", "📅 Deadlines", "💬 Application Assistant"],
+        "tabs": ["🏠 Home", "📊 Dashboard", "🔎 Discover", "📋 Eligibility", "📅 Deadlines", "💬 Application Assistant"],
         "badge": "Prototype",
         "hero_title": "Your opportunities. Your future. One platform.",
         "hero_text": "Forsa AI helps you discover scholarships, competitions, and training programs that fit you, "
@@ -58,6 +58,20 @@ TEXT = {
         "f5_t": "Application Assistant", "f5_d": "Guidance to understand application steps and prepare your submission.",
         "current_step": "Current step: we are testing the matching logic with clear rules. "
                         "Real AI analysis will be added once the data is prepared and verified.",
+        "dash_title": "Opportunities dashboard",
+        "dash_intro": "An overview of all opportunities and how they match your profile.",
+        "kpi_match": "Preliminary matches",
+        "kpi_check": "Need verification",
+        "kpi_soon": "Closing within 30 days",
+        "kpi_expired": "Deadline passed",
+        "filter_status": "Filter by your status",
+        "chart_title": "Opportunities by type",
+        "chart_count": "Opportunities",
+        "table_title": "All opportunities",
+        "col_title": "Opportunity", "col_type": "Type", "col_deadline": "Deadline",
+        "col_days": "Days left", "col_status": "Your status",
+        "no_results": "No opportunities match these filters.",
+        "dash_note": "Statuses are based on your profile in the sidebar and the recorded data only.",
         "discover_title": "Opportunities in the database",
         "no_data": "No opportunities added yet. Add verified opportunities to opportunities.csv.",
         "filter_category": "Filter by type",
@@ -116,7 +130,7 @@ TEXT = {
         "privacy_note": "لا تدخل عنوانك أو رقم هاتفك أو أي معلومات شخصية حساسة.",
         "tagline": "اكتشف الفرص التي تناسب طموحك",
         "prototype_note": "نموذج أولي تجريبي — بيانات الفرص الحالية أمثلة توضيحية وليست فرصًا حقيقية.",
-        "tabs": ["🏠 الرئيسية", "🔎 اكتشاف الفرص", "📋 تحليل الأهلية", "📅 متابعة المواعيد", "💬 مساعد التقديم"],
+        "tabs": ["🏠 الرئيسية", "📊 لوحة التحكم", "🔎 اكتشاف الفرص", "📋 تحليل الأهلية", "📅 متابعة المواعيد", "💬 مساعد التقديم"],
         "badge": "نموذج أولي",
         "hero_title": "فرصك. مستقبلك. منصة واحدة.",
         "hero_text": "Forsa AI يساعدك على اكتشاف المنح والمسابقات والبرامج التدريبية التي تناسبك، "
@@ -133,6 +147,20 @@ TEXT = {
         "f5_t": "مساعد التقديم", "f5_d": "إرشادات لفهم خطوات التقديم وتجهيز الطلب.",
         "current_step": "الخطوة الحالية: نختبر آلية المطابقة بشروط واضحة. "
                         "سنضيف تحليلًا حقيقيًا بالذكاء الاصطناعي بعد تجهيز البيانات والتحقق منها.",
+        "dash_title": "لوحة تحكم الفرص",
+        "dash_intro": "نظرة شاملة على كل الفرص ومدى مطابقتها لملفك الشخصي.",
+        "kpi_match": "مطابقات مبدئية",
+        "kpi_check": "تحتاج إلى تحقق",
+        "kpi_soon": "تنتهي خلال 30 يومًا",
+        "kpi_expired": "انتهى موعدها",
+        "filter_status": "تصفية حسب حالتك",
+        "chart_title": "الفرص حسب النوع",
+        "chart_count": "عدد الفرص",
+        "table_title": "كل الفرص",
+        "col_title": "الفرصة", "col_type": "النوع", "col_deadline": "الموعد النهائي",
+        "col_days": "الأيام المتبقية", "col_status": "حالتك",
+        "no_results": "لا توجد فرص تطابق هذه التصفية.",
+        "dash_note": "الحالات مبنية فقط على ملفك الشخصي في الشريط الجانبي والبيانات المسجلة.",
         "discover_title": "الفرص المتاحة في قاعدة البيانات",
         "no_data": "لا توجد فرص مضافة بعد. أضف فرصًا موثقة إلى ملف opportunities.csv.",
         "filter_category": "تصفية حسب النوع",
@@ -457,6 +485,69 @@ def check_opportunity(row):
 
 
 with tabs[1]:
+    st.markdown(f"### {T['dash_title']}")
+    st.caption(T["dash_intro"])
+    if df.empty:
+        st.warning(T["no_data"])
+    else:
+        dash = df.copy()
+        dash["status"] = [check_opportunity(r)[0] for _, r in dash.iterrows()]
+        deadlines = pd.to_datetime(dash.get("deadline", ""), errors="coerce").dt.date
+        dash["days_left"] = [(d - date.today()).days if pd.notna(d) else None for d in deadlines]
+        dash["type_label"] = [label(str(c)) if str(c).strip() else T["unknown"] for c in dash["category"]]
+
+        days = dash["days_left"].dropna()
+        card_grid([
+            stat_card("✅", int((dash["status"] == T["status_match"]).sum()), T["kpi_match"]),
+            stat_card("🔍", int((dash["status"] == T["status_check"]).sum()), T["kpi_check"]),
+            stat_card("⏰", int(((days >= 0) & (days <= 30)).sum()), T["kpi_soon"]),
+            stat_card("⌛", int((days < 0).sum()), T["kpi_expired"]),
+        ], "stats")
+
+        f1, f2 = st.columns(2)
+        type_filter = f1.multiselect(
+            T["filter_category"],
+            sorted([x for x in df["category"].astype(str).unique() if x]),
+            format_func=label, key="dash_type_filter",
+        )
+        status_filter = f2.multiselect(
+            T["filter_status"],
+            [T["status_match"], T["status_check"], T["status_no"]],
+            key="dash_status_filter",
+        )
+        view = dash
+        if type_filter:
+            view = view[view["category"].isin(type_filter)]
+        if status_filter:
+            view = view[view["status"].isin(status_filter)]
+
+        if view.empty:
+            st.info(T["no_results"])
+        else:
+            st.markdown(f"#### {T['chart_title']}")
+            counts = view["type_label"].value_counts().rename_axis(T["col_type"]).reset_index(name=T["chart_count"])
+            st.bar_chart(
+                counts, x=T["col_type"], y=T["chart_count"],
+                color=THEMES["dark" if dark_mode else "light"]["accent"],
+                horizontal=True, height=max(160, 48 * len(counts)),
+            )
+
+            st.markdown(f"#### {T['table_title']}")
+            table = view.sort_values("days_left", na_position="last")
+            table = pd.DataFrame({
+                T["col_title"]: table["title"],
+                T["col_type"]: table["type_label"],
+                T["col_deadline"]: table.get("deadline", ""),
+                T["col_days"]: table["days_left"],
+                T["col_status"]: table["status"],
+            })
+            st.dataframe(
+                table, hide_index=True, use_container_width=True,
+                column_config={T["col_days"]: st.column_config.NumberColumn(format="%d")},
+            )
+        st.caption(T["dash_note"])
+
+with tabs[2]:
     st.markdown(f"### {T['discover_title']}")
     if df.empty:
         st.warning(T["no_data"])
@@ -482,7 +573,7 @@ with tabs[1]:
                 else:
                     st.caption(T["no_link"])
 
-with tabs[2]:
+with tabs[3]:
     st.markdown(f"### {T['elig_title']}")
     if df.empty:
         st.info(T["elig_empty"])
@@ -498,7 +589,7 @@ with tabs[2]:
             st.warning(item)
         st.caption(T["elig_disclaimer"])
 
-with tabs[3]:
+with tabs[4]:
     st.markdown(f"### {T['deadlines_title']}")
     if df.empty or "deadline" not in df.columns:
         st.info(T["deadlines_empty"])
@@ -518,7 +609,7 @@ with tabs[3]:
                     status_label = T["expired"] if days < 0 else T["days_left"].format(days=days)
                 st.write(f"**{row['title']}** — {row['deadline']} — {status_label}")
 
-with tabs[4]:
+with tabs[5]:
     st.markdown(f"### {T['assist_title']}")
     st.write(T["assist_intro"])
     question = st.text_area(T["assist_q"], placeholder=T["assist_ph"])
