@@ -26,11 +26,186 @@ THEMES = {
 }
 
 
-def apply_theme(mode):
+# =========================================================
+# Translations — English (default) + Arabic
+# =========================================================
+TEXT = {
+    "en": {
+        "language": "Language",
+        "dark_mode": "🌙 Dark mode",
+        "profile": "Your profile",
+        "age": "Age",
+        "country": "Country of residence or nationality",
+        "education": "Education level",
+        "interests": "Your interests",
+        "privacy_note": "Don't enter your address, phone number, or any sensitive personal information.",
+        "tagline": "Discover opportunities that match your ambition",
+        "prototype_note": "Prototype — the current opportunities are illustrative examples, not real opportunities.",
+        "tabs": ["🏠 Home", "🔎 Discover", "📋 Eligibility", "📅 Deadlines", "💬 Application Assistant"],
+        "badge": "Prototype",
+        "hero_title": "Your opportunities. Your future. One platform.",
+        "hero_text": "Forsa AI helps you discover scholarships, competitions, and training programs that fit you, "
+                     "understand their requirements, and track their deadlines — all in one place.",
+        "stat_total": "Opportunities in database",
+        "stat_categories": "Opportunity types",
+        "stat_upcoming": "Upcoming deadlines",
+        "stat_interests": "Selected interests",
+        "features_title": "Platform features",
+        "f1_t": "Opportunity Discovery", "f1_d": "Scholarships, competitions, training, volunteering, and leadership in one place.",
+        "f2_t": "Smart Matching", "f2_d": "Opportunities that fit your interests and education level.",
+        "f3_t": "Eligibility Analyzer", "f3_d": "A clear explanation of how you match the listed criteria.",
+        "f4_t": "Deadline Tracker", "f4_d": "Organize deadlines and count the days remaining.",
+        "f5_t": "Application Assistant", "f5_d": "Guidance to understand application steps and prepare your submission.",
+        "current_step": "Current step: we are testing the matching logic with clear rules. "
+                        "Real AI analysis will be added once the data is prepared and verified.",
+        "discover_title": "Opportunities in the database",
+        "no_data": "No opportunities added yet. Add verified opportunities to opportunities.csv.",
+        "filter_category": "Filter by type",
+        "untitled": "Untitled opportunity",
+        "type": "Type", "verified": "Last verified", "unknown": "Not specified",
+        "official_source": "Official source",
+        "no_link": "No official link added yet — don't rely on this card to apply.",
+        "elig_title": "Preliminary eligibility check",
+        "elig_empty": "Add opportunities to the database to start the eligibility check.",
+        "choose_opp": "Choose an opportunity",
+        "age_range": "Required age: {min} to {max}",
+        "age_ok": "Your age is within the required range",
+        "age_unknown": "Age requirement not specified",
+        "country_no": "Your country is not among the listed countries",
+        "country_ok": "Your country is among the listed countries",
+        "country_unknown": "Country scope needs to be checked at the source",
+        "edu_no": "Your education level doesn't match the listed requirement",
+        "edu_ok": "Your education level matches",
+        "edu_unknown": "Education requirement not specified",
+        "status_check": "Needs verification",
+        "status_match": "Preliminary match",
+        "status_no": "Does not match the listed criteria",
+        "elig_disclaimer": "This is a preliminary automated check based on the recorded data — not an acceptance "
+                           "decision or a confirmation of eligibility. Always review the organizer's official requirements.",
+        "deadlines_title": "Deadline tracker",
+        "deadlines_empty": "Deadlines will appear here once opportunities and dates are added.",
+        "no_deadlines": "No deadlines recorded yet.",
+        "invalid_date": "Invalid or missing date",
+        "expired": "Deadline passed",
+        "days_left": "{days} days left",
+        "assist_title": "Application steps assistant",
+        "assist_intro": "Ask a question about the application steps. In this prototype we provide general guidance "
+                        "and do not claim to be connected to an AI model yet.",
+        "assist_q": "What would you like to understand?",
+        "assist_ph": "e.g. How do I prepare my application?",
+        "assist_btn": "Show guidance",
+        "assist_warn": "Please write a question first.",
+        "assist_steps": """**General preparation steps:**
+1. Open the opportunity's official source and read all the requirements.
+2. Check age, nationality, education level, and the deadline.
+3. Prepare only the required documents.
+4. Write your answers yourself and review them before submitting.
+5. Don't pay fees or share sensitive data until you've verified the official organizer.
+
+**Your question:** """,
+        "footer": "Forsa AI — Prototype | Always verify with the official source before applying.",
+    },
+    "ar": {
+        "language": "اللغة",
+        "dark_mode": "🌙 الوضع الليلي",
+        "profile": "ملفك الشخصي",
+        "age": "العمر",
+        "country": "بلد الإقامة أو الجنسية",
+        "education": "المرحلة التعليمية",
+        "interests": "اهتماماتك",
+        "privacy_note": "لا تدخل عنوانك أو رقم هاتفك أو أي معلومات شخصية حساسة.",
+        "tagline": "اكتشف الفرص التي تناسب طموحك",
+        "prototype_note": "نموذج أولي تجريبي — بيانات الفرص الحالية أمثلة توضيحية وليست فرصًا حقيقية.",
+        "tabs": ["🏠 الرئيسية", "🔎 اكتشاف الفرص", "📋 تحليل الأهلية", "📅 متابعة المواعيد", "💬 مساعد التقديم"],
+        "badge": "نموذج أولي",
+        "hero_title": "فرصك. مستقبلك. منصة واحدة.",
+        "hero_text": "Forsa AI يساعدك على اكتشاف المنح والمسابقات والبرامج التدريبية التي تناسبك، "
+                     "وفهم شروطها، ومتابعة مواعيدها في مكان واحد.",
+        "stat_total": "الفرص في قاعدة البيانات",
+        "stat_categories": "أنواع الفرص",
+        "stat_upcoming": "مواعيد قادمة",
+        "stat_interests": "اهتماماتك المختارة",
+        "features_title": "ميزات المنصة",
+        "f1_t": "اكتشاف الفرص", "f1_d": "منح ومسابقات وتدريب وتطوع وقيادة في مكان واحد.",
+        "f2_t": "المطابقة الذكية", "f2_d": "فرص تناسب اهتماماتك ومرحلتك التعليمية.",
+        "f3_t": "تحليل الأهلية", "f3_d": "شرح واضح لمدى مطابقتك للشروط المسجلة.",
+        "f4_t": "متابعة المواعيد", "f4_d": "تنظيم المواعيد النهائية وحساب الأيام المتبقية.",
+        "f5_t": "مساعد التقديم", "f5_d": "إرشادات لفهم خطوات التقديم وتجهيز الطلب.",
+        "current_step": "الخطوة الحالية: نختبر آلية المطابقة بشروط واضحة. "
+                        "سنضيف تحليلًا حقيقيًا بالذكاء الاصطناعي بعد تجهيز البيانات والتحقق منها.",
+        "discover_title": "الفرص المتاحة في قاعدة البيانات",
+        "no_data": "لا توجد فرص مضافة بعد. أضف فرصًا موثقة إلى ملف opportunities.csv.",
+        "filter_category": "تصفية حسب النوع",
+        "untitled": "فرصة بدون عنوان",
+        "type": "النوع", "verified": "آخر تحقق", "unknown": "غير محدد",
+        "official_source": "المصدر الرسمي",
+        "no_link": "لم يُضف رابط رسمي بعد — لا تعتمد على هذه البطاقة للتقديم.",
+        "elig_title": "تحليل أولي لشروط الأهلية",
+        "elig_empty": "أضف فرصًا إلى قاعدة البيانات لبدء تحليل الأهلية.",
+        "choose_opp": "اختر فرصة",
+        "age_range": "العمر المطلوب من {min} إلى {max}",
+        "age_ok": "العمر ضمن النطاق المحدد",
+        "age_unknown": "شرط العمر غير محدد",
+        "country_no": "بلدك غير مدرج ضمن البلدان المذكورة",
+        "country_ok": "بلدك مدرج ضمن البلدان المذكورة",
+        "country_unknown": "نطاق البلدان يحتاج إلى مراجعة المصدر",
+        "edu_no": "المرحلة التعليمية لا تطابق الشرط المسجل",
+        "edu_ok": "المرحلة التعليمية مطابقة",
+        "edu_unknown": "شرط المرحلة التعليمية غير محدد",
+        "status_check": "يحتاج إلى تحقق",
+        "status_match": "مطابقة مبدئية",
+        "status_no": "لا يطابق الشروط المسجلة",
+        "elig_disclaimer": "هذا فحص آلي أولي اعتمادًا على البيانات المسجلة، وليس قرار قبول أو تأكيد أهلية. "
+                           "يجب مراجعة شروط الجهة المنظمة من المصدر الرسمي.",
+        "deadlines_title": "متابعة المواعيد النهائية",
+        "deadlines_empty": "ستظهر المواعيد هنا بعد إضافة الفرص وتواريخها.",
+        "no_deadlines": "لا توجد مواعيد مسجلة بعد.",
+        "invalid_date": "تاريخ غير صالح أو غير محدد",
+        "expired": "انتهى الموعد",
+        "days_left": "متبقي {days} يومًا",
+        "assist_title": "مساعد فهم خطوات التقديم",
+        "assist_intro": "اكتب سؤالك عن خطوات التقديم. في هذه النسخة التجريبية نقدم إرشادات عامة "
+                        "ولا ندّعي أن هناك اتصالًا بنموذج ذكاء اصطناعي حتى الآن.",
+        "assist_q": "ما الذي تريد فهمه؟",
+        "assist_ph": "مثلًا: كيف أجهز طلب التقديم؟",
+        "assist_btn": "اعرض إرشادات",
+        "assist_warn": "اكتب سؤالًا أولًا.",
+        "assist_steps": """**خطوات عامة للتحضير:**
+1. افتح المصدر الرسمي للفرصة واقرأ الشروط كاملة.
+2. تحقق من العمر والجنسية والمرحلة الدراسية والموعد النهائي.
+3. جهّز المستندات المطلوبة فقط.
+4. اكتب إجاباتك بنفسك وراجعها قبل الإرسال.
+5. لا تدفع رسومًا ولا تشارك بيانات حساسة إلا بعد التحقق من الجهة الرسمية.
+
+**سؤالك:** """,
+        "footer": "Forsa AI — نموذج أولي | تحقق دائمًا من المصدر الرسمي قبل التقديم.",
+    },
+}
+
+# القيم تبقى بالإنجليزية في البيانات، والعرض فقط يُترجم
+OPTION_LABELS_AR = {
+    "Secondary school": "المرحلة الثانوية",
+    "University student": "طالب جامعي",
+    "Graduate": "خريج",
+    "Other": "أخرى",
+    "Scholarships": "منح دراسية",
+    "Competitions": "مسابقات",
+    "Training": "تدريب",
+    "Volunteering": "تطوع",
+    "Leadership": "قيادة",
+    "Technology": "تقنية",
+    "Environment": "بيئة",
+    "Languages": "لغات",
+}
+
+
+def apply_theme(mode, lang):
     t = THEMES[mode]
+    direction = "rtl" if lang == "ar" else "ltr"
+    align = "right" if lang == "ar" else "left"
     css = f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {{
   --bg: {t['bg']}; --surface: {t['surface']}; --surface2: {t['surface2']};
@@ -40,13 +215,15 @@ def apply_theme(mode):
 }}
 
 html, body, .stApp, [class*="css"] {{
-  font-family: 'IBM Plex Sans Arabic', sans-serif;
-  direction: rtl; text-align: right;
+  font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+}}
+.main, [data-testid="stSidebar"], [data-testid="stMain"] {{
+  direction: {direction}; text-align: {align};
 }}
 .stApp {{ background: var(--bg); color: var(--text); }}
 [data-testid="stHeader"] {{ background: transparent; }}
 .block-container {{ max-width: 1150px; padding-top: 1.5rem; }}
-[data-testid="stSidebar"] {{ background: var(--surface); border-left: 1px solid var(--border); }}
+[data-testid="stSidebar"] {{ background: var(--surface); border-right: 1px solid var(--border); }}
 
 .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5,
 .stApp p, .stApp li, .stApp label, .stMarkdown {{ color: var(--text); }}
@@ -152,27 +329,39 @@ def count_upcoming(data):
 df = load_data()
 
 # =========================================================
-# Sidebar
+# Sidebar — language, theme, profile
 # =========================================================
 with st.sidebar:
-    dark_mode = st.toggle("🌙 الوضع الليلي", key="dark_mode")
+    lang_choice = st.radio(
+        "Language / اللغة", ["English", "العربية"],
+        horizontal=True, key="lang_choice",
+    )
+    lang = "ar" if lang_choice == "العربية" else "en"
+    T = TEXT[lang]
+
+    def label(option):
+        return OPTION_LABELS_AR.get(option, option) if lang == "ar" else option
+
+    dark_mode = st.toggle(T["dark_mode"], key="dark_mode")
     st.divider()
-    st.header("ملفك الشخصي")
-    age = st.number_input("العمر", min_value=13, max_value=100, value=16)
-    country = st.text_input("بلد الإقامة أو الجنسية", value="Libya")
+    st.header(T["profile"])
+    age = st.number_input(T["age"], min_value=13, max_value=100, value=16)
+    country = st.text_input(T["country"], value="Libya")
     education = st.selectbox(
-        "المرحلة التعليمية",
-        ["Secondary school", "University student", "Graduate", "Other"]
+        T["education"],
+        ["Secondary school", "University student", "Graduate", "Other"],
+        format_func=label,
     )
     interests = st.multiselect(
-        "اهتماماتك",
+        T["interests"],
         ["Scholarships", "Competitions", "Training", "Volunteering",
          "Leadership", "Technology", "Environment", "Languages"],
-        default=["Competitions", "Technology"]
+        default=["Competitions", "Technology"],
+        format_func=label,
     )
-    st.caption("لا تدخل عنوانك أو رقم هاتفك أو أي معلومات شخصية حساسة.")
+    st.caption(T["privacy_note"])
 
-apply_theme("dark" if dark_mode else "light")
+apply_theme("dark" if dark_mode else "light", lang)
 
 # =========================================================
 # Header
@@ -180,26 +369,19 @@ apply_theme("dark" if dark_mode else "light")
 st.markdown(
     '<div class="fz-brand"><div class="fz-logo">🎯</div><div>'
     '<div class="fz-name">Forsa AI</div>'
-    '<div class="fz-tagline">اكتشف الفرص التي تناسب طموحك</div>'
+    f'<div class="fz-tagline">{T["tagline"]}</div>'
     '</div></div>',
     unsafe_allow_html=True,
 )
-st.caption("نموذج أولي تجريبي — بيانات الفرص الحالية أمثلة توضيحية وليست فرصًا حقيقية.")
+st.caption(T["prototype_note"])
 
-tabs = st.tabs([
-    "🏠 الرئيسية",
-    "🔎 اكتشاف الفرص",
-    "📋 تحليل الأهلية",
-    "📅 متابعة المواعيد",
-    "💬 مساعد التقديم"
-])
+tabs = st.tabs(T["tabs"])
 
 with tabs[0]:
     st.markdown(
-        '<div class="fz-hero"><span class="fz-badge">نموذج أولي · Prototype</span>'
-        '<h2>فرصك. مستقبلك. منصة واحدة.</h2>'
-        '<p>Forsa AI يساعدك على اكتشاف المنح والمسابقات والبرامج التدريبية التي تناسبك، '
-        'وفهم شروطها، ومتابعة مواعيدها في مكان واحد.</p></div>',
+        f'<div class="fz-hero"><span class="fz-badge">{T["badge"]}</span>'
+        f'<h2>{T["hero_title"]}</h2>'
+        f'<p>{T["hero_text"]}</p></div>',
         unsafe_allow_html=True,
     )
 
@@ -208,25 +390,22 @@ with tabs[0]:
         categories = len([x for x in df["category"].astype(str).unique() if x.strip()])
 
     card_grid([
-        stat_card("📚", len(df), "الفرص في قاعدة البيانات"),
-        stat_card("🗂️", categories, "أنواع الفرص"),
-        stat_card("⏳", count_upcoming(df), "مواعيد قادمة"),
-        stat_card("⭐", len(interests), "اهتماماتك المختارة"),
+        stat_card("📚", len(df), T["stat_total"]),
+        stat_card("🗂️", categories, T["stat_categories"]),
+        stat_card("⏳", count_upcoming(df), T["stat_upcoming"]),
+        stat_card("⭐", len(interests), T["stat_interests"]),
     ], "stats")
 
-    st.markdown("### ميزات المنصة")
+    st.markdown(f"### {T['features_title']}")
     card_grid([
-        feature_card("🔎", "اكتشاف الفرص", "منح ومسابقات وتدريب وتطوع وقيادة في مكان واحد."),
-        feature_card("🤝", "المطابقة الذكية", "فرص تناسب اهتماماتك ومرحلتك التعليمية."),
-        feature_card("📋", "تحليل الأهلية", "شرح واضح لمدى مطابقتك للشروط المسجلة."),
-        feature_card("📅", "متابعة المواعيد", "تنظيم المواعيد النهائية وحساب الأيام المتبقية."),
-        feature_card("💬", "مساعد التقديم", "إرشادات لفهم خطوات التقديم وتجهيز الطلب."),
+        feature_card("🔎", T["f1_t"], T["f1_d"]),
+        feature_card("🤝", T["f2_t"], T["f2_d"]),
+        feature_card("📋", T["f3_t"], T["f3_d"]),
+        feature_card("📅", T["f4_t"], T["f4_d"]),
+        feature_card("💬", T["f5_t"], T["f5_d"]),
     ], "features")
 
-    st.info(
-        "الخطوة الحالية: نختبر آلية المطابقة بشروط واضحة. "
-        "سنضيف تحليلًا حقيقيًا بالذكاء الاصطناعي بعد تجهيز البيانات والتحقق منها."
-    )
+    st.info(T["current_step"])
 
 
 def check_opportunity(row):
@@ -239,74 +418,77 @@ def check_opportunity(row):
         max_age = int(float(row.get("max_age", "")))
         if not (min_age <= age <= max_age):
             eligible = False
-            reasons.append(f"العمر المطلوب من {min_age} إلى {max_age}")
+            reasons.append(T["age_range"].format(min=min_age, max=max_age))
         else:
-            reasons.append("العمر ضمن النطاق المحدد")
+            reasons.append(T["age_ok"])
     except (ValueError, TypeError):
-        unknowns.append("شرط العمر غير محدد")
+        unknowns.append(T["age_unknown"])
 
     countries = str(row.get("countries", "")).strip()
     if countries and countries.lower() != "all":
         allowed = [x.strip().lower() for x in countries.split(";")]
         if country.strip().lower() not in allowed:
             eligible = False
-            reasons.append("بلدك غير مدرج ضمن البلدان المذكورة")
+            reasons.append(T["country_no"])
         else:
-            reasons.append("بلدك مدرج ضمن البلدان المذكورة")
+            reasons.append(T["country_ok"])
     else:
-        unknowns.append("نطاق البلدان يحتاج إلى مراجعة المصدر")
+        unknowns.append(T["country_unknown"])
 
     required_education = str(row.get("education", "")).strip()
     if required_education and required_education.lower() != "any":
         allowed_education = [x.strip().lower() for x in required_education.split(";")]
         if education.lower() not in allowed_education:
             eligible = False
-            reasons.append("المرحلة التعليمية لا تطابق الشرط المسجل")
+            reasons.append(T["edu_no"])
         else:
-            reasons.append("المرحلة التعليمية مطابقة")
+            reasons.append(T["edu_ok"])
     else:
-        unknowns.append("شرط المرحلة التعليمية غير محدد")
+        unknowns.append(T["edu_unknown"])
 
     if eligible and unknowns:
-        status = "يحتاج إلى تحقق"
+        status = T["status_check"]
     elif eligible:
-        status = "مطابقة مبدئية"
+        status = T["status_match"]
     else:
-        status = "لا يطابق الشروط المسجلة"
+        status = T["status_no"]
 
     return status, reasons, unknowns
 
 
 with tabs[1]:
-    st.markdown("### الفرص المتاحة في قاعدة البيانات")
+    st.markdown(f"### {T['discover_title']}")
     if df.empty:
-        st.warning("لا توجد فرص مضافة بعد. أضف فرصًا موثقة إلى ملف opportunities.csv.")
+        st.warning(T["no_data"])
     else:
         category_filter = st.multiselect(
-            "تصفية حسب النوع",
-            sorted([x for x in df["category"].astype(str).unique() if x])
+            T["filter_category"],
+            sorted([x for x in df["category"].astype(str).unique() if x]),
+            format_func=label,
         )
         shown = df.copy()
         if category_filter:
             shown = shown[shown["category"].isin(category_filter)]
         for _, row in shown.iterrows():
             with st.container(border=True):
-                st.markdown(f"#### {row.get('title', 'فرصة بدون عنوان')}")
+                st.markdown(f"#### {row.get('title') or T['untitled']}")
                 st.write(row.get("description", ""))
-                st.caption(f"النوع: {row.get('category', 'غير محدد')} | آخر تحقق: {row.get('verified_on', 'غير محدد')}")
+                category = label(str(row.get("category") or T["unknown"]))
+                verified = row.get("verified_on") or T["unknown"]
+                st.caption(f"{T['type']}: {category} | {T['verified']}: {verified}")
                 url = str(row.get("official_url", "")).strip()
                 if url.startswith("https://") or url.startswith("http://"):
-                    st.link_button("المصدر الرسمي", url)
+                    st.link_button(T["official_source"], url)
                 else:
-                    st.caption("لم يُضف رابط رسمي بعد — لا تعتمد على هذه البطاقة للتقديم.")
+                    st.caption(T["no_link"])
 
 with tabs[2]:
-    st.markdown("### تحليل أولي لشروط الأهلية")
+    st.markdown(f"### {T['elig_title']}")
     if df.empty:
-        st.info("أضف فرصًا إلى قاعدة البيانات لبدء تحليل الأهلية.")
+        st.info(T["elig_empty"])
     else:
         titles = df["title"].astype(str).tolist()
-        selected_title = st.selectbox("اختر فرصة", titles)
+        selected_title = st.selectbox(T["choose_opp"], titles)
         row = df[df["title"].astype(str) == selected_title].iloc[0]
         status, reasons, unknowns = check_opportunity(row)
         st.subheader(status)
@@ -314,51 +496,37 @@ with tabs[2]:
             st.write("• " + reason)
         for item in unknowns:
             st.warning(item)
-        st.caption(
-            "هذا فحص آلي أولي اعتمادًا على البيانات المسجلة، وليس قرار قبول أو تأكيد أهلية. "
-            "يجب مراجعة شروط الجهة المنظمة من المصدر الرسمي."
-        )
+        st.caption(T["elig_disclaimer"])
 
 with tabs[3]:
-    st.markdown("### متابعة المواعيد النهائية")
+    st.markdown(f"### {T['deadlines_title']}")
     if df.empty or "deadline" not in df.columns:
-        st.info("ستظهر المواعيد هنا بعد إضافة الفرص وتواريخها.")
+        st.info(T["deadlines_empty"])
     else:
         tracker = df[df["deadline"].astype(str).str.strip() != ""].copy()
         if tracker.empty:
-            st.info("لا توجد مواعيد مسجلة بعد.")
+            st.info(T["no_deadlines"])
         else:
             tracker["deadline_date"] = pd.to_datetime(tracker["deadline"], errors="coerce").dt.date
             tracker = tracker.sort_values("deadline_date", na_position="last")
             for _, row in tracker.iterrows():
                 deadline = row["deadline_date"]
                 if pd.isna(deadline):
-                    label = "تاريخ غير صالح أو غير محدد"
+                    status_label = T["invalid_date"]
                 else:
                     days = (deadline - date.today()).days
-                    label = "انتهى الموعد" if days < 0 else f"متبقي {days} يومًا"
-                st.write(f"**{row['title']}** — {row['deadline']} — {label}")
+                    status_label = T["expired"] if days < 0 else T["days_left"].format(days=days)
+                st.write(f"**{row['title']}** — {row['deadline']} — {status_label}")
 
 with tabs[4]:
-    st.markdown("### مساعد فهم خطوات التقديم")
-    st.write(
-        "اكتب سؤالك عن خطوات التقديم. في هذه النسخة التجريبية نقدم إرشادات عامة "
-        "ولا ندّعي أن هناك اتصالًا بنموذج ذكاء اصطناعي حتى الآن."
-    )
-    question = st.text_area("ما الذي تريد فهمه؟", placeholder="مثلًا: كيف أجهز طلب التقديم؟")
-    if st.button("اعرض إرشادات"):
+    st.markdown(f"### {T['assist_title']}")
+    st.write(T["assist_intro"])
+    question = st.text_area(T["assist_q"], placeholder=T["assist_ph"])
+    if st.button(T["assist_btn"]):
         if not question.strip():
-            st.warning("اكتب سؤالًا أولًا.")
+            st.warning(T["assist_warn"])
         else:
-            st.markdown("""
-            **خطوات عامة للتحضير:**
-            1. افتح المصدر الرسمي للفرصة واقرأ الشروط كاملة.
-            2. تحقق من العمر والجنسية والمرحلة الدراسية والموعد النهائي.
-            3. جهّز المستندات المطلوبة فقط.
-            4. اكتب إجاباتك بنفسك وراجعها قبل الإرسال.
-            5. لا تدفع رسومًا ولا تشارك بيانات حساسة إلا بعد التحقق من الجهة الرسمية.
-
-            **سؤالك:** """ + question)
+            st.markdown(T["assist_steps"] + question)
 
 st.divider()
-st.caption("Forsa AI — Prototype | تحقق دائمًا من المصدر الرسمي قبل التقديم.")
+st.caption(T["footer"])
