@@ -1,3 +1,4 @@
+import html
 import streamlit as st
 import pandas as pd
 from datetime import date
@@ -16,12 +17,16 @@ THEMES = {
         "text": "#0B1F3A", "muted": "#5B6B82", "border": "#DCE5F0",
         "accent": "#1E6FD9", "accent_soft": "#E3EEFC",
         "hero_from": "#0B2545", "hero_to": "#1E6FD9",
+        "good": "#137A3E", "good_bg": "#E3F5EA", "warn": "#9A5B00", "warn_bg": "#FFF3D6",
+        "bad": "#B42318", "bad_bg": "#FDE7E5", "neutral": "#5B6B82", "neutral_bg": "#EEF3FA",
     },
     "dark": {
         "bg": "#0A1628", "surface": "#11223B", "surface2": "#172C4A",
         "text": "#E8EEF7", "muted": "#9AACC4", "border": "#24395A",
         "accent": "#4A9BFF", "accent_soft": "#1A3358",
         "hero_from": "#0F2A52", "hero_to": "#1E6FD9",
+        "good": "#5FD68E", "good_bg": "#123A2A", "warn": "#F5C451", "warn_bg": "#3D3115",
+        "bad": "#FF8A80", "bad_bg": "#43201F", "neutral": "#9AACC4", "neutral_bg": "#1A2C47",
     },
 }
 
@@ -72,6 +77,12 @@ TEXT = {
         "col_days": "Days left", "col_status": "Your status",
         "no_results": "No opportunities match these filters.",
         "dash_note": "Statuses are based on your profile in the sidebar and the recorded data only.",
+        "days_short": "{days} days left",
+        "closes_today": "Closes today",
+        "no_deadline": "No deadline listed",
+        "criteria_title": "Criteria checked",
+        "unknowns_title": "Verify at the official source",
+        "legend_deadlines": "🔴 within 7 days · 🟡 within 30 days · 🟢 later · ⚪ passed or unknown",
         "discover_title": "Opportunities in the database",
         "no_data": "No opportunities added yet. Add verified opportunities to opportunities.csv.",
         "filter_category": "Filter by type",
@@ -161,6 +172,12 @@ TEXT = {
         "col_days": "الأيام المتبقية", "col_status": "حالتك",
         "no_results": "لا توجد فرص تطابق هذه التصفية.",
         "dash_note": "الحالات مبنية فقط على ملفك الشخصي في الشريط الجانبي والبيانات المسجلة.",
+        "days_short": "متبقي {days} يومًا",
+        "closes_today": "ينتهي اليوم",
+        "no_deadline": "لا يوجد موعد مسجل",
+        "criteria_title": "الشروط التي تم فحصها",
+        "unknowns_title": "تحقق منها في المصدر الرسمي",
+        "legend_deadlines": "🔴 خلال 7 أيام · 🟡 خلال 30 يومًا · 🟢 لاحقًا · ⚪ منتهٍ أو غير محدد",
         "discover_title": "الفرص المتاحة في قاعدة البيانات",
         "no_data": "لا توجد فرص مضافة بعد. أضف فرصًا موثقة إلى ملف opportunities.csv.",
         "filter_category": "تصفية حسب النوع",
@@ -240,6 +257,8 @@ def apply_theme(mode, lang):
   --text: {t['text']}; --muted: {t['muted']}; --border: {t['border']};
   --accent: {t['accent']}; --accent-soft: {t['accent_soft']};
   --hero-from: {t['hero_from']}; --hero-to: {t['hero_to']};
+  --good: {t['good']}; --good-bg: {t['good_bg']}; --warn: {t['warn']}; --warn-bg: {t['warn_bg']};
+  --bad: {t['bad']}; --bad-bg: {t['bad_bg']}; --neutral: {t['neutral']}; --neutral-bg: {t['neutral_bg']};
 }}
 
 html, body, .stApp, [class*="css"] {{
@@ -315,6 +334,48 @@ html, body, .stApp, [class*="css"] {{
 .fz-value {{ font-size: 1.9rem; font-weight: 700; color: var(--accent); margin-top: 4px; }}
 .fz-label {{ color: var(--muted); font-size: 0.9rem; }}
 .fz-title {{ font-weight: 600; color: var(--text); margin: 6px 0 4px 0; }}
+
+/* Chips */
+.fz-chips {{ display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px 0; }}
+.fz-chip {{
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px;
+  border-radius: 999px; font-size: 0.8rem; font-weight: 600; white-space: nowrap;
+}}
+.fz-chip.type {{ background: var(--accent-soft); color: var(--accent); }}
+.fz-chip.good {{ background: var(--good-bg); color: var(--good); }}
+.fz-chip.warn {{ background: var(--warn-bg); color: var(--warn); }}
+.fz-chip.bad {{ background: var(--bad-bg); color: var(--bad); }}
+.fz-chip.neutral {{ background: var(--neutral-bg); color: var(--neutral); }}
+.fz-opp-title {{ font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }}
+
+/* Eligibility result */
+.fz-result {{ border-radius: 16px; padding: 20px 22px; margin: 10px 0 16px 0; border: 1px solid var(--border); }}
+.fz-result.good {{ background: var(--good-bg); border-color: var(--good); }}
+.fz-result.warn {{ background: var(--warn-bg); border-color: var(--warn); }}
+.fz-result.bad {{ background: var(--bad-bg); border-color: var(--bad); }}
+.fz-result-head {{ font-size: 1.25rem; font-weight: 700; }}
+.fz-result.good .fz-result-head {{ color: var(--good); }}
+.fz-result.warn .fz-result-head {{ color: var(--warn); }}
+.fz-result.bad .fz-result-head {{ color: var(--bad); }}
+.fz-crit {{ display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--border); color: var(--text); }}
+.fz-crit:first-of-type {{ border-top: none; }}
+.fz-crit-icon {{ font-weight: 700; width: 22px; text-align: center; flex-shrink: 0; }}
+.fz-crit-icon.good {{ color: var(--good); }}
+.fz-crit-icon.bad {{ color: var(--bad); }}
+.fz-crit-icon.warn {{ color: var(--warn); }}
+.fz-section-label {{ color: var(--muted); font-size: 0.85rem; font-weight: 600; margin: 4px 0 2px 0; }}
+
+/* Deadline cards */
+.fz-deadline {{
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px 18px; margin-bottom: 10px; border-inline-start: 5px solid var(--neutral);
+}}
+.fz-deadline.bad {{ border-inline-start-color: var(--bad); }}
+.fz-deadline.warn {{ border-inline-start-color: var(--warn); }}
+.fz-deadline.good {{ border-inline-start-color: var(--good); }}
+.fz-deadline-title {{ font-weight: 600; color: var(--text); }}
+.fz-deadline-date {{ color: var(--muted); font-size: 0.85rem; margin-top: 2px; }}
 </style>
 """
     st.markdown(css, unsafe_allow_html=True)
@@ -327,6 +388,30 @@ def card_grid(cards, kind):
 def stat_card(icon, value, label):
     return (f'<div class="fz-card"><div class="fz-icon">{icon}</div>'
             f'<div class="fz-value">{value}</div><div class="fz-label">{label}</div></div>')
+
+
+def chip(text, kind):
+    return f'<span class="fz-chip {kind}">{html.escape(str(text))}</span>'
+
+
+def days_until(value):
+    d = pd.to_datetime(value, errors="coerce")
+    if pd.isna(d):
+        return None
+    return (d.date() - date.today()).days
+
+
+def deadline_kind(days):
+    """Color for a deadline: passed / within 7 days / within 30 days / later."""
+    if days is None:
+        return "neutral"
+    if days < 0:
+        return "neutral"
+    if days <= 7:
+        return "bad"
+    if days <= 30:
+        return "warn"
+    return "good"
 
 
 def feature_card(icon, title, desc):
@@ -446,9 +531,9 @@ def check_opportunity(row):
         max_age = int(float(row.get("max_age", "")))
         if not (min_age <= age <= max_age):
             eligible = False
-            reasons.append(T["age_range"].format(min=min_age, max=max_age))
+            reasons.append((False, T["age_range"].format(min=min_age, max=max_age)))
         else:
-            reasons.append(T["age_ok"])
+            reasons.append((True, T["age_ok"]))
     except (ValueError, TypeError):
         unknowns.append(T["age_unknown"])
 
@@ -457,9 +542,9 @@ def check_opportunity(row):
         allowed = [x.strip().lower() for x in countries.split(";")]
         if country.strip().lower() not in allowed:
             eligible = False
-            reasons.append(T["country_no"])
+            reasons.append((False, T["country_no"]))
         else:
-            reasons.append(T["country_ok"])
+            reasons.append((True, T["country_ok"]))
     else:
         unknowns.append(T["country_unknown"])
 
@@ -468,9 +553,9 @@ def check_opportunity(row):
         allowed_education = [x.strip().lower() for x in required_education.split(";")]
         if education.lower() not in allowed_education:
             eligible = False
-            reasons.append(T["edu_no"])
+            reasons.append((False, T["edu_no"]))
         else:
-            reasons.append(T["edu_ok"])
+            reasons.append((True, T["edu_ok"]))
     else:
         unknowns.append(T["edu_unknown"])
 
@@ -547,6 +632,20 @@ with tabs[1]:
             )
         st.caption(T["dash_note"])
 
+def status_kind(status):
+    return {T["status_match"]: "good", T["status_check"]: "warn"}.get(status, "bad")
+
+
+def deadline_text(days):
+    if days is None:
+        return T["no_deadline"]
+    if days < 0:
+        return T["expired"]
+    if days == 0:
+        return T["closes_today"]
+    return T["days_short"].format(days=days)
+
+
 with tabs[2]:
     st.markdown(f"### {T['discover_title']}")
     if df.empty:
@@ -561,12 +660,23 @@ with tabs[2]:
         if category_filter:
             shown = shown[shown["category"].isin(category_filter)]
         for _, row in shown.iterrows():
+            status = check_opportunity(row)[0]
+            days = days_until(row.get("deadline", ""))
+            category = label(str(row.get("category") or T["unknown"]))
+            title = html.escape(str(row.get("title") or T["untitled"]))
             with st.container(border=True):
-                st.markdown(f"#### {row.get('title') or T['untitled']}")
+                st.markdown(
+                    f'<div class="fz-opp-title">{title}</div>'
+                    '<div class="fz-chips">'
+                    + chip(category, "type")
+                    + chip(status, status_kind(status))
+                    + chip("⏳ " + deadline_text(days), deadline_kind(days))
+                    + "</div>",
+                    unsafe_allow_html=True,
+                )
                 st.write(row.get("description", ""))
-                category = label(str(row.get("category") or T["unknown"]))
                 verified = row.get("verified_on") or T["unknown"]
-                st.caption(f"{T['type']}: {category} | {T['verified']}: {verified}")
+                st.caption(f"{T['verified']}: {verified}")
                 url = str(row.get("official_url", "")).strip()
                 if url.startswith("https://") or url.startswith("http://"):
                     st.link_button(T["official_source"], url)
@@ -582,11 +692,25 @@ with tabs[3]:
         selected_title = st.selectbox(T["choose_opp"], titles)
         row = df[df["title"].astype(str) == selected_title].iloc[0]
         status, reasons, unknowns = check_opportunity(row)
-        st.subheader(status)
-        for reason in reasons:
-            st.write("• " + reason)
-        for item in unknowns:
-            st.warning(item)
+        kind = status_kind(status)
+        icon = {"good": "✅", "warn": "🔍", "bad": "⛔"}[kind]
+
+        items = "".join(
+            f'<div class="fz-crit"><span class="fz-crit-icon {"good" if ok else "bad"}">{"✓" if ok else "✗"}</span>'
+            f'<span>{html.escape(text)}</span></div>'
+            for ok, text in reasons
+        )
+        unknown_items = "".join(
+            f'<div class="fz-crit"><span class="fz-crit-icon warn">?</span><span>{html.escape(text)}</span></div>'
+            for text in unknowns
+        )
+        body = f'<div class="fz-result {kind}"><div class="fz-result-head">{icon} {html.escape(status)}</div></div>'
+        if items:
+            body += f'<div class="fz-section-label">{T["criteria_title"]}</div><div class="fz-card">{items}</div>'
+        if unknown_items:
+            body += (f'<div class="fz-section-label" style="margin-top:14px">{T["unknowns_title"]}</div>'
+                     f'<div class="fz-card">{unknown_items}</div>')
+        st.markdown(body, unsafe_allow_html=True)
         st.caption(T["elig_disclaimer"])
 
 with tabs[4]:
@@ -598,16 +722,26 @@ with tabs[4]:
         if tracker.empty:
             st.info(T["no_deadlines"])
         else:
-            tracker["deadline_date"] = pd.to_datetime(tracker["deadline"], errors="coerce").dt.date
-            tracker = tracker.sort_values("deadline_date", na_position="last")
+            tracker["days"] = [days_until(v) for v in tracker["deadline"]]
+            # upcoming first (nearest on top), then passed, then invalid dates
+            tracker["order"] = [
+                (2, 0) if d is None else ((1, -d) if d < 0 else (0, d)) for d in tracker["days"]
+            ]
+            tracker = tracker.sort_values("order")
+            st.caption(T["legend_deadlines"])
+            cards = ""
             for _, row in tracker.iterrows():
-                deadline = row["deadline_date"]
-                if pd.isna(deadline):
-                    status_label = T["invalid_date"]
-                else:
-                    days = (deadline - date.today()).days
-                    status_label = T["expired"] if days < 0 else T["days_left"].format(days=days)
-                st.write(f"**{row['title']}** — {row['deadline']} — {status_label}")
+                days = row["days"]
+                days = None if pd.isna(days) else int(days)
+                kind = deadline_kind(days)
+                label_text = T["invalid_date"] if days is None else deadline_text(days)
+                cards += (
+                    f'<div class="fz-deadline {kind}"><div>'
+                    f'<div class="fz-deadline-title">{html.escape(str(row["title"]))}</div>'
+                    f'<div class="fz-deadline-date">📅 {html.escape(str(row["deadline"]))}</div>'
+                    f'</div>{chip(label_text, kind)}</div>'
+                )
+            st.markdown(cards, unsafe_allow_html=True)
 
 with tabs[5]:
     st.markdown(f"### {T['assist_title']}")
